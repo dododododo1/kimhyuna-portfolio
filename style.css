@@ -1496,3 +1496,24 @@ a.ext-link span {
     transform: none;
   }
 }
+
+/* 접속 불가 링크 (원본 페이지가 닫힌 항목) */
+.dead-link {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px dashed currentColor;
+  cursor: default;
+}
+.dead-link em {
+  font-style: normal;
+  font-size: 0.7rem;
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 1px 7px;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+.modal-link.dead-link {
+  font-size: 0.95rem;
+}

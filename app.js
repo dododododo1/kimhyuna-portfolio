@@ -117,7 +117,13 @@
 
   function buildRuns(container, runs) {
     (runs || []).forEach(function (run) {
-      if (run.l) {
+      if (run.l && run.dead) {
+        var span = document.createElement("span");
+        span.className = "dead-link";
+        span.textContent = run.t;
+        span.appendChild(el("em", null, "접속 불가"));
+        container.appendChild(span);
+      } else if (run.l) {
         var a = document.createElement("a");
         a.href = run.l;
         a.target = "_blank";
@@ -171,7 +177,14 @@
     });
 
     modalFoot.textContent = "";
-    if (item.url) {
+    if (item.url && item.linkDead) {
+      var deadSpan = document.createElement("span");
+      deadSpan.className = "dead-link modal-link";
+      deadSpan.textContent = "작업 링크";
+      deadSpan.appendChild(el("em", null, "접속 불가"));
+      modalFoot.appendChild(deadSpan);
+      modalFoot.appendChild(el("span", "modal-note", "원본 페이지가 닫혀 지금은 열리지 않습니다"));
+    } else if (item.url) {
       var link = document.createElement("a");
       link.className = "modal-link";
       link.href = item.url;

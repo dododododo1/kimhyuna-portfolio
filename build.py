@@ -18,7 +18,12 @@ def runs_html(runs, external=True):
     for r in runs:
         t = esc(r.get("t", ""))
         link = r.get("l")
-        if link:
+        if link and r.get("dead"):
+            out.append(
+                f'<span class="dead-link" title="2026년 12월 기준 원본 페이지가 닫혔습니다">{t}'
+                f'<em>접속 불가</em></span>'
+            )
+        elif link:
             rel = ' target="_blank" rel="noopener noreferrer"'
             out.append(f'<a href="{esc(link)}"{rel}>{t}</a>')
         else:
@@ -32,7 +37,7 @@ def plain(runs):
 
 # ---------- external links (the 7 links from the public Notion page) ----------
 EXT_LINKS = [
-    {"label": "인스텝스", "url": "http://www.insteps.company", "dead": True},
+    {"label": "인스텝스", "url": "https://insteps.company", "dead": False},
     {"label": "국제디지털노마드협회", "url": "https://cafe.naver.com/ncvgs", "dead": False},
     {"label": "자유펫", "url": "https://jayupet.co.kr/", "dead": False},
     {"label": "스톤브랜드커뮤니케이션즈", "url": "http://stonebc.com", "dead": False},
@@ -168,6 +173,7 @@ for p in data["portfolio"]:
             "title": p["titleClean"],
             "cats": p["cats"],
             "url": p.get("url") or "",
+            "linkDead": bool(p.get("linkDead")),
             "images": ["assets/img/" + x for x in p["images"]],
             "desc": desc,
         }
