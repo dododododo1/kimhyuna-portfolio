@@ -122,7 +122,7 @@
    "runs": [
     {
      "t": "인스텝스",
-     "l": "http://www.insteps.company"
+     "l": "https://insteps.company"
     },
     {
      "t": " 광고대행사 마케터",
@@ -266,7 +266,8 @@
    "runs": [
     {
      "t": "교보북살롱 '안녕, 노마드' 호스트",
-     "l": "https://www.shareus.co.kr/lecture/1097"
+     "l": "https://www.shareus.co.kr/lecture/1097",
+     "dead": true
     }
    ]
   },
@@ -389,7 +390,8 @@
      },
      {
       "t": "블로그",
-      "l": "https://blog.naver.com/tjdkfqhd"
+      "l": "https://blog.naver.com/tjdkfqhd",
+      "dead": true
      },
      {
       "t": ", ",
@@ -397,7 +399,8 @@
      },
      {
       "t": "인스타그램",
-      "l": "https://www.instagram.com/grassmedi/"
+      "l": "https://www.instagram.com/grassmedi/",
+      "dead": true
      },
      {
       "t": ", ",
@@ -1340,7 +1343,8 @@
    ],
    "images": [
     "7f34e4ba-1.webp"
-   ]
+   ],
+   "linkDead": true
   },
   {
    "page": "e30966ab-7cd2-4cb0-8bba-e28106aef010",
